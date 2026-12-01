@@ -63,7 +63,7 @@ function checkElements() {
 
 // показываем-скрываем верхнее меню во время скролла
 function headerScroll() {
-  const header = document.querySelector('.header')
+  const header = document.querySelector('.O_header')
   let lastScroll = 0
 
   window.addEventListener('scroll', () => {
@@ -87,8 +87,8 @@ function headerScroll() {
 
 // анимация бегущих строк
 function moveMarquee() {
-  let marquee = document.querySelector('.marquee')
-  let rows = marquee.querySelectorAll('.marquee__row')
+  let marquee = document.querySelector('.O_marquee')
+  let rows = marquee.querySelectorAll('.C_marquee__row')
   let position = 0,
     direction = 1,
     speed = 1,
@@ -127,7 +127,7 @@ function moveMarquee() {
       position = position - 100
     }
     rows.forEach((row) => {
-      let tracks = row.querySelectorAll('.marquee__track')
+      let tracks = row.querySelectorAll('.M_marquee__track')
 
       tracks.forEach((track) => {
         track.style.transform = `translateX(${position}%)`
@@ -138,20 +138,20 @@ function moveMarquee() {
 
 //окрашиваем слова по скроллу в секции о проекте
 function highlightWords() {
-  let lead = document.querySelector('.about__lead')
+  let lead = document.querySelector('.A_about__lead')
   let words = lead.innerText.split(' ')
   let html = ''
 
   words.forEach((word) => {
     if (word.toLowerCase().includes('цветоч')) {
-      html += `<span class="about__word about__word--accent">${word}</span> `
+      html += `<span class="Q_about__word Q_about__word--accent">${word}</span> `
     } else {
-      html += `<span class="about__word">${word}</span> `
+      html += `<span class="Q_about__word">${word}</span> `
     }
   })
 
   lead.innerHTML = html
-  let spans = lead.querySelectorAll('.about__word')
+  let spans = lead.querySelectorAll('.Q_about__word')
 
   window.addEventListener('scroll', () => {
     let rect = lead.getBoundingClientRect()
@@ -165,9 +165,9 @@ function highlightWords() {
 
     spans.forEach((span, index) => {
       if (index < activeCount) {
-        span.classList.add('about__word--active')
+        span.classList.add('Q_about__word--active')
       } else {
-        span.classList.remove('about__word--active')
+        span.classList.remove('Q_about__word--active')
       }
     })
   })
@@ -210,8 +210,8 @@ function countNumbers() {
 
 //наклон обложки статьи по наведению курсора
 function move3dCard() {
-  let link = document.querySelector('.card__link')
-  let media = link.querySelector('.card__media')
+  let link = document.querySelector('.W_card__link')
+  let media = link.querySelector('.W_card__media')
 
   link.addEventListener('mousemove', (event) => {
     let rect = media.getBoundingClientRect()
@@ -228,8 +228,8 @@ function move3dCard() {
 
 // анимация курсора-блоба по навереднию курсора на пункт списка
 function showPreview() {
-  let preview = document.querySelector('.preview')
-  let items = document.querySelectorAll('.soon__item')
+  let preview = document.querySelector('.M_preview')
+  let items = document.querySelectorAll('.M_soon__item')
   let colors = ['pink', 'lime', 'liliac', 'peach']
 
   document.addEventListener('mousemove', (event) => {
@@ -238,7 +238,7 @@ function showPreview() {
 
   items.forEach((item, i) => {
     item.addEventListener('mouseenter', () => {
-      preview.className = `preview preview--active preview--${colors[i]}`
+      preview.className = `M_preview preview--active preview--${colors[i]}`
     })
 
     item.addEventListener('mouseleave', () => {
@@ -249,7 +249,7 @@ function showPreview() {
 
 // меняем цвет страницы по скроллу в зависимости от секции
 function changeTheme() {
-  let sections = document.querySelectorAll('.theme')
+  let sections = document.querySelectorAll('.O_theme')
 
   window.addEventListener('scroll', () => {
     let middle = window.innerHeight / 2
@@ -264,13 +264,13 @@ function changeTheme() {
           'page--pink'
         )
 
-        if (section.classList.contains('theme--light')) {
+        if (section.classList.contains('O_theme--light')) {
           document.body.classList.add('page--light')
         }
-        if (section.classList.contains('theme--dark')) {
+        if (section.classList.contains('O_theme--dark')) {
           document.body.classList.add('page--dark')
         }
-        if (section.classList.contains('theme--pink')) {
+        if (section.classList.contains('O_theme--pink')) {
           document.body.classList.add('page--pink')
         }
       }
@@ -279,8 +279,8 @@ function changeTheme() {
 }
 
 function moveCursor() {
-  let cursor = document.querySelector('.cursor')
-  let label = document.querySelector('.cursor__label')
+  let cursor = document.querySelector('.A_cursor')
+  let label = document.querySelector('.Q_cursor__label')
   let links = document.querySelectorAll('a, button')
 
   links.forEach((link) => {
@@ -292,8 +292,8 @@ function moveCursor() {
     })
   })
 
-  addCursorLabel('.card__link', 'Читать')
-  addCursorLabel('.soon__iten', 'Скоро')
+  addCursorLabel('.W_card__link', 'Читать')
+  addCursorLabel('.M_soon__item', 'Скоро')
 
   function addCursorLabel(selector, text) {
     let elements = document.querySelectorAll(selector)
